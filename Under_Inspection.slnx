@@ -1,3 +1,6 @@
 <Solution>
-  <Project Path="Under_Inspection/Under_Inspection.csproj" />
+  <Folder Name="/src/">
+    <Project Path="src/Core2D/Core2D.csproj" />
+    <Project Path="src/Under_Inspection/Under_Inspection.csproj" />
+  </Folder>
 </Solution>
