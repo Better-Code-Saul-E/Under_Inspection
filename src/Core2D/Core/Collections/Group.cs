@@ -11,6 +11,8 @@ public sealed class Group<T> : ISweepable where T : class
     public int LiveCount => _active.Count - _removedIndexes.Count;
     public int SlotCount => _active.Count;
 
+
+
     public bool QueueAdd(T? item)
     {
         if (item is null ||
@@ -45,6 +47,7 @@ public sealed class Group<T> : ISweepable where T : class
     public bool IsLive(T? item)
     {
         int index = FindIndex(_active, item);
+        
         return index >= 0 && !_removedIndexes.Contains(index);
     }
 

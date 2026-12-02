@@ -1,6 +1,5 @@
 using System;
 using System.Collections.Generic;
-using System.Threading;
 using Core2D.Core.Collections;
 using Core2D.Core.Input;
 using Core2D.Core.Timing;

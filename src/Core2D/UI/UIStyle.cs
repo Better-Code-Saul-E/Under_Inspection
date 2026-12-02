@@ -20,12 +20,10 @@ public sealed class UIStyle
     public float ButtonDisabledOpacity { get; set; } = 0.45f;
     public float DisabledTextOpacity { get; set; } = 0.60f;
 
-    public UIStyle(
-        SpriteFont font,
-        Texture2D pixel,
-        Color textColor,
-        Color panelColor,
-        Color buttonColor)
+
+
+    public UIStyle(SpriteFont font, Texture2D pixel,
+        Color textColor, Color panelColor, Color buttonColor)
     {
         Font = font ?? throw new ArgumentNullException(nameof(font));
         Pixel = pixel ?? throw new ArgumentNullException(nameof(pixel));
@@ -33,6 +31,8 @@ public sealed class UIStyle
         PanelColor = panelColor;
         ButtonColor = buttonColor;
     }
+
+
 
     internal Color GetTextColor(bool isEnabled, Color? tint = null)
     {

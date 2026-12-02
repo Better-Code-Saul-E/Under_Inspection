@@ -24,16 +24,13 @@ public sealed class InputTracker
     {
         Point mousePosition = new(mouse.X, mouse.Y);
         Vector2 pointerPosition = _pointerTransform is null
-            ? new Vector2(mousePosition.X, mousePosition.Y)
-            : _pointerTransform(mousePosition);
+            ? new Vector2(mousePosition.X, mousePosition.Y) : _pointerTransform(mousePosition);
 
         KeyboardState previousKeyboard = _hasPreviousSample
-            ? _previousKeyboard
-            : keyboard;
+            ? _previousKeyboard : keyboard;
 
         MouseState previousMouse = _hasPreviousSample
-            ? _previousMouse
-            : mouse;
+            ? _previousMouse : mouse;
 
         var snapshot = new InputSnapshot(
             previousKeyboard,

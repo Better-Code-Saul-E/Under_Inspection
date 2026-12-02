@@ -5,8 +5,7 @@ namespace Core2D.UI;
 
 internal static class TextWrapper
 {
-    internal static IReadOnlyList<string> Wrap(
-        string text, float maxWidth, Func<string, float> measure)
+    internal static IReadOnlyList<string> Wrap(string text, float maxWidth, Func<string, float> measure)
     {
         ArgumentNullException.ThrowIfNull(text);
         ArgumentNullException.ThrowIfNull(measure);
@@ -20,6 +19,7 @@ internal static class TextWrapper
         {
             return Array.Empty<string>();
         }
+
 
         var lines = new List<string>();
         string[] explicitLines = text.Replace("\r\n", "\n").Replace('\r', '\n').Split('\n');

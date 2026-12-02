@@ -12,8 +12,9 @@ public sealed class Panel : UIElement
     public Color? FillColor { get; set; }
     public bool BlocksPointer { get; set; } = true;
 
-    public Panel(FloatRect bounds, IEnumerable<UIElement> children)
-        : base(bounds)
+
+
+    public Panel(FloatRect bounds, IEnumerable<UIElement> children) : base(bounds)
     {
         ArgumentNullException.ThrowIfNull(children);
         var copy = new List<UIElement>(children);

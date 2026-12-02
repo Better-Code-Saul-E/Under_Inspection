@@ -71,8 +71,7 @@ public readonly struct PlayArea
         return new FloatRect(x, y, body.Width, body.Height);
     }
 
-    private static float ClampAxis(float position, float nearEdge, 
-        float farEdge, float boundsSize, float bodySize)
+    private static float ClampAxis(float position, float nearEdge, float farEdge, float boundsSize, float bodySize)
     {
         float maxPosition = nearEdge + (boundsSize - bodySize);
 

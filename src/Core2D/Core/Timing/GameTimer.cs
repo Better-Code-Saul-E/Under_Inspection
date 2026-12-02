@@ -16,9 +16,7 @@ public sealed class GameTimer
     public bool IsRunning { get; private set; }
     public bool IsCancelled { get; private set; }
 
-    public float RemainingSeconds =>
-        (float)Math.Max(0d, IntervalSeconds - _elapsedSeconds);
-
+    public float RemainingSeconds =>(float)Math.Max(0d, IntervalSeconds - _elapsedSeconds);
     public event Action<TimerTick>? Fired;
 
 

@@ -13,16 +13,18 @@ public abstract class UIElement
     internal UIElement? Parent { get; set; }
     internal UIRoot? RootOwner { get; set; }
 
-    internal bool IsEffectivelyVisible =>
-        IsVisible && (Parent?.IsEffectivelyVisible ?? true);
+    internal bool IsEffectivelyVisible => IsVisible && (Parent?.IsEffectivelyVisible ?? true);
 
-    internal bool IsEffectivelyEnabled =>
-        IsEnabled && (Parent?.IsEffectivelyEnabled ?? true);
+    internal bool IsEffectivelyEnabled => IsEnabled && (Parent?.IsEffectivelyEnabled ?? true);
+
+
 
     protected UIElement(FloatRect bounds)
     {
         Bounds = bounds;
     }
+
+
 
     public void Draw(SpriteBatch batch, UIStyle style)
     {

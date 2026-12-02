@@ -18,11 +18,14 @@ public sealed class TextPanel : UIElement
     public Vector2 Padding { get; set; }
     public Color? Tint { get; set; }
 
-    public TextPanel(FloatRect bounds, string text)
-        : base(bounds)
+
+
+    public TextPanel(FloatRect bounds, string text) : base(bounds)
     {
         Text = text ?? throw new ArgumentNullException(nameof(text));
     }
+
+
 
     protected override void OnDraw(SpriteBatch batch, UIStyle style)
     {

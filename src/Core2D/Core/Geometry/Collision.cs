@@ -36,32 +36,30 @@ public static class Collision
         return true;
     }
 
-    public static bool TrySweep(FloatRect startA, Vector2 deltaA,
-        FloatRect startB, Vector2 deltaB, out Contact hit)
+    public static bool TrySweep(FloatRect startA, Vector2 deltaA, FloatRect startB, Vector2 deltaB,
+        out Contact hit)
     {
         hit = default;
         double relativeX = (double)deltaA.X - deltaB.X;
         double relativeY = (double)deltaA.Y - deltaB.Y;
 
-        if (!startA.HasArea || !startB.HasArea ||
-            !double.IsFinite(relativeX) || !double.IsFinite(relativeY))
+        if (!startA.HasArea || !startB.HasArea || !double.IsFinite(relativeX) || !double.IsFinite(relativeY))
         {
             return false;
         }
 
-        if (!TryGetAxisTimes(
-                startA.Left, startA.Right, startB.Left, startB.Right, relativeX,
+        if (!TryGetAxisTimes(startA.Left, startA.Right, startB.Left, startB.Right, relativeX,
                 out double entryX, out double exitX))
         {
             return false;
         }
 
-        if (!TryGetAxisTimes(
-                startA.Top, startA.Bottom, startB.Top, startB.Bottom, relativeY,
+        if (!TryGetAxisTimes(startA.Top, startA.Bottom, startB.Top, startB.Bottom, relativeY,
                 out double entryY, out double exitY))
         {
             return false;
         }
+
 
         double entry = Math.Max(entryX, entryY);
         double exit = Math.Min(exitX, exitY);
@@ -72,15 +70,13 @@ public static class Collision
         }
 
         Vector2 normal = entryX >= entryY
-            ? new Vector2(-Math.Sign(relativeX), 0f)
-            : new Vector2(0f, -Math.Sign(relativeY));
+            ? new Vector2(-Math.Sign(relativeX), 0f) : new Vector2(0f, -Math.Sign(relativeY));
 
         hit = new Contact((float)entry, normal);
         return true;
     }
 
-    private static bool TryGetAxisTimes(double minA, double maxA, 
-        double minB, double maxB, double movement,
+    private static bool TryGetAxisTimes(double minA, double maxA, double minB, double maxB, double movement,
         out double entry, out double exit)
     {
         if (movement == 0d)
@@ -88,18 +84,20 @@ public static class Collision
             // A stationary axis that overlaps places no limit on the sweep.
             entry = double.NegativeInfinity;
             exit = double.PositiveInfinity;
+            
             return minA < maxB && minB < maxA;
         }
 
         double firstTouch = (minB - maxA) / movement;
         double secondTouch = (maxB - minA) / movement;
+
         entry = Math.Min(firstTouch, secondTouch);
         exit = Math.Max(firstTouch, secondTouch);
+
         return true;
     }
 
-    private static float CorrectRoundedMove(
-        float start, float size, float targetMin, float targetMax, float move)
+    private static float CorrectRoundedMove(float start, float size, float targetMin, float targetMax, float move)
     {
         float end = start + move;
 
@@ -110,8 +108,7 @@ public static class Collision
             float correctedMove = maxEnd - start;
 
             return start + correctedMove > maxEnd
-                ? MathF.BitDecrement(correctedMove)
-                : correctedMove;
+                ? MathF.BitDecrement(correctedMove) : correctedMove;
         }
 
         if (move > 0f && end < targetMax)

@@ -42,7 +42,6 @@ public sealed class FrameClock
 
 
 
-
     public FrameTime Advance(TimeSpan elapsed)
     {
         float rawDeltaSeconds = MathF.Max(0f, (float)elapsed.TotalSeconds);

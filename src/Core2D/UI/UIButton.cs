@@ -15,11 +15,14 @@ public sealed class UIButton : UIElement
     public bool IsHovered { get; private set; }
     public bool IsPressed { get; private set; }
 
-    public UIButton(FloatRect bounds, string text)
-        : base(bounds)
+
+
+    public UIButton(FloatRect bounds, string text) : base(bounds)
     {
         Text = text ?? throw new ArgumentNullException(nameof(text));
     }
+
+
 
     internal void SetHovered(bool hovered)
     {
@@ -35,6 +38,7 @@ public sealed class UIButton : UIElement
     {
         bool enabled = IsEffectivelyEnabled;
         float opacity = GetFillOpacity(style, enabled);
+
         DrawFill(batch, style.Pixel, Color.Multiply(style.ButtonColor, opacity));
 
         if (_measuredText != Text || _measuredFont != style.Font)
