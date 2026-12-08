@@ -2,7 +2,7 @@ using System;
 using System.Collections.Generic;
 using Microsoft.Xna.Framework;
 
-namespace Under_Inspection.Models;
+namespace Under_Inspection.Models.Entrants;
 
 public sealed class AppearanceGenerator
 {

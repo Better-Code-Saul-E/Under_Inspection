@@ -12,7 +12,7 @@ public sealed class VirtualViewport
 
 
 
-    public VirtualViewport(int virtualWidth, int virtualHeight)
+    public VirtualViewport(int virtualWidth = 1920, int virtualHeight = 1080)
     {
         if (virtualWidth <= 0)
         {
@@ -26,6 +26,7 @@ public sealed class VirtualViewport
 
         VirtualWidth = virtualWidth;
         VirtualHeight = virtualHeight;
+
         Resize(virtualWidth, virtualHeight);
     }
 
@@ -34,7 +35,7 @@ public sealed class VirtualViewport
     public void Resize(int windowWidth, int windowHeight)
     {
         // Keep the last usable layout until a positive size is available.
-        if (windowWidth <= 0 || windowHeight <= 0)
+        if (windowWidth <= 1 || windowHeight <= 1)
         {
             return;
         }

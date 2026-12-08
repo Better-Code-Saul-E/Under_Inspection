@@ -1,4 +1,4 @@
-namespace Under_Inspection.Models;
+namespace Under_Inspection.Models.Entrants;
 
 public enum DocumentKind
 {
@@ -7,4 +7,5 @@ public enum DocumentKind
     Passport,
     SocialSecurity,
     CivicRegistryCard,
+    BoardingTicket
 }

@@ -20,9 +20,10 @@ public sealed class TextPanel : UIElement
 
 
 
-    public TextPanel(FloatRect bounds, string text) : base(bounds)
+    public TextPanel(FloatRect bounds, string text, Color? tint = null) : base(bounds)
     {
         Text = text ?? throw new ArgumentNullException(nameof(text));
+        Tint = tint;
     }
 
 

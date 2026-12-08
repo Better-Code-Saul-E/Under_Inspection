@@ -3,14 +3,14 @@ using System.Collections.Generic;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Content;
 using Microsoft.Xna.Framework.Graphics;
-using Under_Inspection.Models;
+using Under_Inspection.Models.Entrants;
 
 namespace Under_Inspection.Graphics;
 
 public sealed class PortraitRenderer : IDisposable
 {
     private readonly ContentManager _content;
-    private readonly Dictionary<string, Texture2D> _grayscaleTextures = new(StringComparer.Ordinal);
+    private readonly Dictionary<string, Texture2D> _grayscaleTextures = new Dictionary<string, Texture2D>(StringComparer.Ordinal);
     private IReadOnlyList<AppearanceLayer> _layers = Array.Empty<AppearanceLayer>();
 
     public PortraitRenderer(ContentManager content)

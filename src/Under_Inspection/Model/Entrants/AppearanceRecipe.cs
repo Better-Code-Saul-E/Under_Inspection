@@ -1,6 +1,6 @@
 using System.Collections.Generic;
 
-namespace Under_Inspection.Models;
+namespace Under_Inspection.Models.Entrants;
 
 public class AppearanceRecipe
 {

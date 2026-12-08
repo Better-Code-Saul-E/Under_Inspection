@@ -1,6 +1,6 @@
 using System;
 
-namespace Under_Inspection.Models;
+namespace Under_Inspection.Models.Entrants;
 
 public class IdentityDocument
 {
@@ -19,9 +19,9 @@ public class IdentityDocument
 
 
     public IdentityDocument(DocumentKind kind, string number, string nameOnDocument,
-    string issuingCountry, bool hasRealIdStar, DateOnly expiresOn,
-    string? socialSecurity, string? nationalityOnDocument, DateOnly dateOfBirth,
-    string? socialCreditNumber, int? ageOnDocument)
+        string issuingCountry, bool hasRealIdStar, DateOnly expiresOn,
+        string? socialSecurity, string? nationalityOnDocument, DateOnly dateOfBirth,
+        string? socialCreditNumber, int? ageOnDocument)
     {
         Kind = kind;
         Number = number;
@@ -35,4 +35,8 @@ public class IdentityDocument
         SocialCreditNumber = socialCreditNumber;
         AgeOnDocument = ageOnDocument;
     }
+
+
+    
 }
+

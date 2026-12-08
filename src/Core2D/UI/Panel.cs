@@ -14,7 +14,7 @@ public sealed class Panel : UIElement
 
 
 
-    public Panel(FloatRect bounds, IEnumerable<UIElement> children) : base(bounds)
+    public Panel(FloatRect bounds, IEnumerable<UIElement> children, Color? fillColor = null) : base(bounds)
     {
         ArgumentNullException.ThrowIfNull(children);
         var copy = new List<UIElement>(children);
@@ -40,6 +40,7 @@ public sealed class Panel : UIElement
         }
 
         Children = copy.AsReadOnly();
+        FillColor = fillColor;
 
         foreach (UIElement child in Children)
         {

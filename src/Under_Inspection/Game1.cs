@@ -8,7 +8,11 @@ using Core2D.UI;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Microsoft.Xna.Framework.Input;
+using Under_Inspection.Data;
+using Under_Inspection.Graphics;
 using Under_Inspection.Models;
+using Under_Inspection.Models.Entrants;
+using Under_Inspection.Models.Inspection;
 using Under_Inspection.Scenes;
 
 namespace Under_Inspection;
@@ -18,14 +22,18 @@ public class Game1 : Game
     private GraphicsDeviceManager _graphics;
     private SpriteBatch _spriteBatch;
 
+    private GameSession _session;
+
     private SpriteFont _documentsFont;
     private FrameClock _clock;
     private InputTracker _input;
     private SceneManager _scenes;
 
     private Texture2D _pixel;
+
     private VirtualViewport _virtualViewport;
     private RenderTarget2D _sceneTarget;
+    private bool _applyingResize;
 
 
 
@@ -47,8 +55,9 @@ public class Game1 : Game
     protected override void Initialize()
     {
         Window.AllowUserResizing = true;
+
         // TODO: Add your initialization logic here
-        _virtualViewport = new VirtualViewport(GraphicsDevice.Viewport.Width, GraphicsDevice.Viewport.Height);
+        _virtualViewport = new VirtualViewport();
 
 
         _clock = new FrameClock();
@@ -84,31 +93,37 @@ public class Game1 : Game
 
         var entrants = generator.CreateRoster(inspectionDate, 10);
         InspectionRules rules = new InspectionRules(inspectionDate);
-        Shift shift = new Shift(entrants, rules);
 
         FloatRect screen = new FloatRect(0, 0, _virtualViewport.VirtualWidth, _virtualViewport.VirtualHeight);
 
         _virtualViewport.Resize(GraphicsDevice.PresentationParameters.BackBufferWidth,
             GraphicsDevice.PresentationParameters.BackBufferHeight);
 
-        _scenes.Start(new InspectionScene(shift, style, screen, Content));
+        SceneResources app = new SceneResources(style, screen, Content);
+        SaveDatabase saveSlot = new SaveDatabase();
+
+        Screens screens = new Screens(app, saveSlot);
+
+
+        saveSlot.Initialize();
+        Console.WriteLine($"Save slot location: {saveSlot.DatabasePath}");
+
+        _scenes.Start(screens.Title());
     }
 
     protected override void Update(GameTime gameTime)
     {
-        if (GamePad.GetState(PlayerIndex.One).Buttons.Back == ButtonState.Pressed || Keyboard.GetState().IsKeyDown(Keys.Escape))
+        KeyboardState key = Keyboard.GetState();
+
+        if (key.IsKeyDown(Keys.P))
             Exit();
 
 
         // TODO: Add your update logic here
-        _virtualViewport.Resize(GraphicsDevice.PresentationParameters.BackBufferWidth,
-           GraphicsDevice.PresentationParameters.BackBufferHeight);
-
         var frameTime = _clock.Advance(gameTime.ElapsedGameTime);
-        var inputSnapshot = _input.Capture(Keyboard.GetState(), Mouse.GetState());
+        var inputSnapshot = _input.Capture(key, Mouse.GetState());
 
         _scenes.Update(new SceneFrame(frameTime, inputSnapshot));
-
 
         base.Update(gameTime);
     }
@@ -116,7 +131,7 @@ public class Game1 : Game
     protected override void Draw(GameTime gameTime)
     {
         GraphicsDevice.SetRenderTarget(_sceneTarget);
-        GraphicsDevice.Clear(Color.CornflowerBlue);
+        GraphicsDevice.Clear(Palette.Backdrop);
 
         // TODO: Add your drawing code here
         _spriteBatch.Begin(samplerState: SamplerState.PointClamp);
@@ -124,7 +139,7 @@ public class Game1 : Game
         _spriteBatch.End();
 
         GraphicsDevice.SetRenderTarget(null);
-        GraphicsDevice.Clear(Color.CornflowerBlue);
+        GraphicsDevice.Clear(Palette.Backdrop);
 
         _spriteBatch.Begin(samplerState: SamplerState.LinearClamp);
         _spriteBatch.Draw(_sceneTarget, _virtualViewport.Destination, Color.White);
@@ -135,12 +150,18 @@ public class Game1 : Game
 
     private void OnWindowResize(object sender, EventArgs e)
     {
-        // Update the preferred back buffer sizes to match the new window dimensions
-        _graphics.PreferredBackBufferWidth = Window.ClientBounds.Width;
-        _graphics.PreferredBackBufferHeight = Window.ClientBounds.Height;
-
-        // Apply changes to reset the graphics device viewport
+        if (_applyingResize) return;
+        int w = Window.ClientBounds.Width, h = Window.ClientBounds.Height;
+        if (w < 1 || h < 1) return;
+        if (w == _graphics.PreferredBackBufferWidth &&
+            h == _graphics.PreferredBackBufferHeight) return;
+        _applyingResize = true;
+        _graphics.PreferredBackBufferWidth = w;
+        _graphics.PreferredBackBufferHeight = h;
         _graphics.ApplyChanges();
+        _virtualViewport.Resize(GraphicsDevice.PresentationParameters.BackBufferWidth,
+                                GraphicsDevice.PresentationParameters.BackBufferHeight);
+        _applyingResize = false;
     }
 
     protected override void UnloadContent()

@@ -4,8 +4,8 @@ namespace Core2D.Core.Timing;
 
 public sealed class TimerCollection
 {
-    private readonly List<GameTimer> _timers = new();
-    private readonly List<GameTimer> _pendingAdds = new();
+    private readonly List<GameTimer> _timers = new List<GameTimer>();
+    private readonly List<GameTimer> _pendingAdds = new List<GameTimer>();
     private bool _isAdvancing;
 
 

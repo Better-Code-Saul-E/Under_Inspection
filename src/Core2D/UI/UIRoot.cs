@@ -8,7 +8,7 @@ namespace Core2D.UI;
 
 public sealed class UIRoot
 {
-    private readonly List<UIElement> _elements = new();
+    private readonly List<UIElement> _elements = new List<UIElement>();
     private UIButton? _hoveredButton;
     private UIButton? _capturedButton;
     private bool _isRouting;

@@ -6,7 +6,11 @@ namespace Core2D.UI;
 
 public abstract class UIElement
 {
-    public FloatRect Bounds { get; set; }
+    // Move or Resize
+    public FloatRect LocalBounds { get; set; }
+    // Draw or Check a Click
+    public FloatRect Bounds => Parent is null ? LocalBounds : LocalBounds.MovedBy(Parent.Bounds.Position);
+
     public bool IsVisible { get; set; } = true;
     public bool IsEnabled { get; set; } = true;
 
@@ -19,9 +23,9 @@ public abstract class UIElement
 
 
 
-    protected UIElement(FloatRect bounds)
+    protected UIElement(FloatRect localBounds)
     {
-        Bounds = bounds;
+        LocalBounds = localBounds;
     }
 
 

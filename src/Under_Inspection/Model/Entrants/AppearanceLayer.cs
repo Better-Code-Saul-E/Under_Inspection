@@ -1,6 +1,6 @@
 using Microsoft.Xna.Framework;
 
-namespace Under_Inspection.Models;
+namespace Under_Inspection.Models.Entrants;
 
 public readonly record struct AppearanceLayer
 {

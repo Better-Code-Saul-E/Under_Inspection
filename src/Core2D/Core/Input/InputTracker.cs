@@ -22,7 +22,7 @@ public sealed class InputTracker
 
     public InputSnapshot Capture(KeyboardState keyboard, MouseState mouse)
     {
-        Point mousePosition = new(mouse.X, mouse.Y);
+        Point mousePosition = new Point(mouse.X, mouse.Y);
         Vector2 pointerPosition = _pointerTransform is null
             ? new Vector2(mousePosition.X, mousePosition.Y) : _pointerTransform(mousePosition);
 

@@ -34,7 +34,7 @@ public sealed class UIStyle
 
 
 
-    internal Color GetTextColor(bool isEnabled, Color? tint = null)
+    public Color GetTextColor(bool isEnabled, Color? tint = null)
     {
         Color color = tint ?? TextColor;
         return isEnabled ? color : Color.Multiply(color, DisabledTextOpacity);
