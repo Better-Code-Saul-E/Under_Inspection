@@ -13,6 +13,8 @@ public sealed class SaveDatabase
 {
     private const int SlotId = 1;
     private const int SaveVersion = 1;
+    private const string DatabaseFileName = "under_inspection.db";
+    private const string SolutionFileName = "Under_Inspection.slnx";
 
     private readonly DbContextOptions<InspectionContext> _options;
 
@@ -20,12 +22,12 @@ public sealed class SaveDatabase
 
     public SaveDatabase()
     {
-        string directory = Path.Combine(
-            Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
-            "Under_Inspection");
+        string directory = FindGameRoot(AppContext.BaseDirectory)
+            ?? FindGameRoot(Directory.GetCurrentDirectory())
+            ?? AppContext.BaseDirectory;
 
-        Directory.CreateDirectory(directory);
-        DatabasePath = Path.Combine(directory, "under_inspection.db");
+        DatabasePath = Path.Combine(directory, DatabaseFileName);
+        CopyExistingSave(DatabasePath);
 
         string connectionString = new SqliteConnectionStringBuilder
         {
@@ -40,7 +42,7 @@ public sealed class SaveDatabase
 
     public void Initialize()
     {
-        using InspectionContext context = new(_options);
+        using InspectionContext context = CreateContext();
         context.Database.Migrate();
         context.Database.ExecuteSqlRaw("""
             CREATE TABLE IF NOT EXISTS CampaignFactionState (
@@ -60,7 +62,7 @@ public sealed class SaveDatabase
 
     public void SaveCheckpoint(SaveCheckpoint checkpoint, bool newGame = false)
     {
-        using InspectionContext context = new(_options);
+        using InspectionContext context = CreateContext();
         using IDbContextTransaction transaction = context.Database.BeginTransaction();
 
         SaveSlotRecord? slot = context.SaveSlots.Find(SlotId);
@@ -121,7 +123,7 @@ public sealed class SaveDatabase
 
     public SaveCheckpoint? LoadCheckpoint()
     {
-        using InspectionContext context = new(_options);
+        using InspectionContext context = CreateContext();
         using IDbContextTransaction transaction = context.Database.BeginTransaction();
 
         SaveSlotRecord? slot = context.SaveSlots.Find(SlotId);
@@ -147,6 +149,76 @@ public sealed class SaveDatabase
 
         transaction.Commit();
         return checkpoint.CanResume ? checkpoint : null;
+    }
+
+    internal InspectionContext CreateContext() => new(_options);
+
+    private static string? FindGameRoot(string startDirectory)
+    {
+        for (DirectoryInfo? directory = new(startDirectory);
+             directory is not null;
+             directory = directory.Parent)
+        {
+            if (File.Exists(Path.Combine(directory.FullName, SolutionFileName)))
+            {
+                return directory.FullName;
+            }
+        }
+
+        return null;
+    }
+
+    private static void CopyExistingSave(string databasePath)
+    {
+        if (File.Exists(databasePath))
+        {
+            return;
+        }
+
+        string appData = Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData);
+        if (string.IsNullOrEmpty(appData))
+        {
+            return;
+        }
+
+        string existingPath = Path.Combine(appData, "Under_Inspection", DatabaseFileName);
+        if (!File.Exists(existingPath))
+        {
+            return;
+        }
+
+        string temporaryPath = $"{databasePath}.{Guid.NewGuid():N}.tmp";
+        var sourceOptions = new SqliteConnectionStringBuilder
+        {
+            DataSource = existingPath,
+            Mode = SqliteOpenMode.ReadOnly,
+            Pooling = false
+        };
+        var destinationOptions = new SqliteConnectionStringBuilder
+        {
+            DataSource = temporaryPath,
+            Pooling = false
+        };
+
+        try
+        {
+            using (var source = new SqliteConnection(sourceOptions.ToString()))
+            using (var destination = new SqliteConnection(destinationOptions.ToString()))
+            {
+                source.Open();
+                destination.Open();
+                source.BackupDatabase(destination);
+            }
+
+            File.Move(temporaryPath, databasePath, overwrite: false);
+        }
+        catch (IOException) when (File.Exists(databasePath))
+        {
+        }
+        finally
+        {
+            File.Delete(temporaryPath);
+        }
     }
 
     private static (FactionLedger Ledger, CampaignEnding? Ending) LoadFactionState(
@@ -185,4 +257,3 @@ public sealed class SaveDatabase
         command.Parameters.Add(parameter);
     }
 }
-

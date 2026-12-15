@@ -10,6 +10,6 @@ public sealed class InspectionContextFactory : IDesignTimeDbContextFactory<Inspe
         var builder = new DbContextOptionsBuilder<InspectionContext>();
         builder.UseSqlite("Data Source=under_inspection.db;Foreign Keys=True");
 
-        return new InspectionContext(builder.Options);
+        return new SaveDatabase().CreateContext();
     }
 }
