@@ -29,6 +29,8 @@ public sealed class GameOverScene : Scene
 
     protected override void OnEnter()
     {
+        _resources.StartLoadingSound();
+
         TextLabel title = new TextLabel(
             new FloatRect(32, 24, 836, 48), "Game Over",
             alignment: TextAlignment.Center);
@@ -66,5 +68,15 @@ public sealed class GameOverScene : Scene
     protected override void OnResetInput()
     {
         _root.CancelInteraction();
+    }
+
+    protected override void OnMove(SceneFrame frame)
+    {
+        _resources.UpdateLoadingSound();
+    }
+
+    protected override void OnExit()
+    {
+        _resources.StopLoadingSound();
     }
 }

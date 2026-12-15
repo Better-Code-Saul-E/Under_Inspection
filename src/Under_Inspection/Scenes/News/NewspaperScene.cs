@@ -66,10 +66,12 @@ public sealed class NewspaperScene : Scene
             Palette.PassportPaper));
     }
 
-    
+
 
     protected override void OnEnter()
     {
+        _resources.StartLoadingSound();
+
         RefreshPage();
     }
 
@@ -110,5 +112,15 @@ public sealed class NewspaperScene : Scene
         _pageNumber.Text = $"{_pageIndex + 1} / {_pages.Length}";
         _previous.IsEnabled = _pageIndex > 0;
         _next.IsEnabled = _pageIndex + 1 < _pages.Length;
+    }
+
+    protected override void OnMove(SceneFrame frame)
+    {
+        _resources.UpdateLoadingSound();
+    }
+
+    protected override void OnExit()
+    {
+        _resources.StopLoadingSound();
     }
 }

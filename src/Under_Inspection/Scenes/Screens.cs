@@ -72,8 +72,7 @@ public class Screens
 
     public Scene Inspection(Shift shift)
     {
-        return new InspectionScene(
-            shift, _resources.Style, _resources.Screen, _resources.Content, this);
+        return new InspectionScene(shift, _resources, this);
     }
 
     public Scene Summary(ShiftResult result)

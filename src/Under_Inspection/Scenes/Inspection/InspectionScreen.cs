@@ -160,6 +160,7 @@ internal sealed class InspectionScreen
         StatementPanel.Text = string.Join("\n", new[]
         {
             "Statement",
+            "\n",
             $"Inspection date: {inspectionDate:yyyy-MM-dd}",
             $"Name: {entrant.FullName}",
             $"Birth date: {entrant.DateOfBirth:yyyy-MM-dd}",

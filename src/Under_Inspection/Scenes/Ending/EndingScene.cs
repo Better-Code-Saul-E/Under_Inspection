@@ -72,6 +72,8 @@ public sealed class EndingScene : Scene
 
     protected override void OnEnter()
     {
+        _resources.StartLoadingSound();
+
         RefreshPage();
     }
 
@@ -173,7 +175,7 @@ public sealed class EndingScene : Scene
             "boxes through your front door.\n\n" +
             "Your neighbors kept their eyes on the floor and pretended they didn't recognize the furniture being hauled " +
             "to the incinerator. Within a week, nobody spoke your name. It was as if none of you had ever existed."),
-            
+
             CampaignEnding.BudgetFailure => new Story(
              "Account Closed",
              "Insolvent",
@@ -202,5 +204,15 @@ public sealed class EndingScene : Scene
             $"EU spies: {ledger.EuSpies.Allowed} allowed, {ledger.EuSpies.Denied} denied",
             $"Chinese spies: {ledger.ChineseSpies.Allowed} allowed, {ledger.ChineseSpies.Denied} denied"
         });
+    }
+
+    protected override void OnMove(SceneFrame frame)
+    {
+        _resources.UpdateLoadingSound();
+    }
+
+    protected override void OnExit()
+    {
+        _resources.StopLoadingSound();
     }
 }

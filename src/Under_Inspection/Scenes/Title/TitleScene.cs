@@ -29,6 +29,8 @@ public sealed class TitleScene : Scene
 
     protected override void OnEnter()
     {
+        _resources.StartLoadingSound();
+
         _title = new TextLabel(
             new FloatRect(36, 30, 528, 52),
             "Under Inspection",
@@ -59,6 +61,7 @@ public sealed class TitleScene : Scene
         {
             if (_continueButton.IsEnabled && !_confirmingReplacement)
             {
+                _resources.PlayButtonClick();
                 SetConfirmation(true);
                 return;
             }
@@ -69,6 +72,7 @@ public sealed class TitleScene : Scene
         {
             if (_confirmingReplacement)
             {
+                _resources.PlayButtonClick();
                 SetConfirmation(false);
                 return;
             }
@@ -85,8 +89,23 @@ public sealed class TitleScene : Scene
         _continueButton.Text = confirming ? "Cancel" : "Continue";
     }
 
-    protected override void OnDrawUi(SpriteBatch batch) =>
+    protected override void OnDrawUi(SpriteBatch batch)
+    {
         _root.Draw(batch, _resources.Style);
+    }
 
-    protected override void OnResetInput() => _root.CancelInteraction();
+    protected override void OnResetInput()
+    {
+        _root.CancelInteraction();
+    }
+
+    protected override void OnMove(SceneFrame frame)
+    {
+        _resources.UpdateLoadingSound();
+    }
+
+    protected override void OnExit()
+    {
+        _resources.StopLoadingSound();
+    }
 }

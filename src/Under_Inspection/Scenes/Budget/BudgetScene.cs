@@ -33,6 +33,8 @@ public class BudgetScene : Scene
 
     protected override void OnEnter()
     {
+        _resources.StartLoadingSound();
+
         const int width = 1100;
         const int firstRowY = 164;
         const int rowHeight = 68;
@@ -135,5 +137,15 @@ public class BudgetScene : Scene
     protected override void OnResetInput()
     {
         _root.CancelInteraction();
+    }
+
+    protected override void OnMove(SceneFrame frame)
+    {
+        _resources.UpdateLoadingSound();
+    }
+
+    protected override void OnExit()
+    {
+        _resources.StopLoadingSound();
     }
 }

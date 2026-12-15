@@ -29,6 +29,8 @@ public sealed class BriefingScene : Scene
 
     protected override void OnEnter()
     {
+        _resources.StartLoadingSound();
+
         string instructions =
             $"Inspection date: {_shift.InspectionDate:yyyy-MM-dd}\n" +
             $"Entrants: {_shift.EntrantCount}\n" +
@@ -64,5 +66,15 @@ public sealed class BriefingScene : Scene
     protected override void OnResetInput()
     {
         _root.CancelInteraction();
+    }
+
+    protected override void OnMove(SceneFrame frame)
+    {
+        _resources.UpdateLoadingSound();
+    }
+
+    protected override void OnExit()
+    {
+        _resources.StopLoadingSound();
     }
 }

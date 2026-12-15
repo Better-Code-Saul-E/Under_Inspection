@@ -44,6 +44,7 @@ public class Game1 : Game
         Content.RootDirectory = "Content";
         IsMouseVisible = true;
 
+
         var displayMode = GraphicsAdapter.DefaultAdapter.CurrentDisplayMode;
 
         _graphics.PreferredBackBufferWidth = displayMode.Width / 2;

@@ -15,6 +15,7 @@ namespace Under_Inspection.Scenes.Inspection;
 
 public sealed class InspectionScene : Scene
 {
+    private readonly SceneResources _resources;
     private readonly PortraitRenderer _portrait;
     private readonly Shift _shift;
     private readonly UIStyle _style;
@@ -26,13 +27,14 @@ public sealed class InspectionScene : Scene
 
 
 
-    public InspectionScene(Shift shift, UIStyle style, FloatRect screen, ContentManager content, Screens screens)
+    public InspectionScene(Shift shift, SceneResources resources, Screens screens)
     {
         _shift = shift;
-        _style = style;
-        _screen = screen;
+        _style = resources.Style;
+        _screen = resources.Screen;
         _screens = screens;
-        _portrait = new PortraitRenderer(content);
+        _portrait = new PortraitRenderer(resources.Content);
+        _resources = resources;
     }
 
 
@@ -93,10 +95,12 @@ public sealed class InspectionScene : Scene
         }
         else if (clicked == _view.AllowButton)
         {
+            _resources.PlayButtonClick();
             SubmitDecision(Decision.Allow);
         }
         else if (clicked == _view.DenyButton)
         {
+            _resources.PlayButtonClick();
             SubmitDecision(Decision.Deny);
         }
         else if (clicked == _view.NextButton && _shift.TryCallNext())
