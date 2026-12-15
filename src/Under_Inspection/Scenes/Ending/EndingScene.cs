@@ -126,13 +126,13 @@ public sealed class EndingScene : Scene
             "Stars and Stripes",
             "What Remains",
             "Every Loyalist you quietly waved past Booth 4 carried orders, frequencies, and names between cut-off cities. " +
-            "By midnight on the final day, those scattered cells moved at once—cutting rail switches, jamming Ministry " +
+            "By midnight on the final day, those scattered cells moved at once-cutting rail switches, jamming Ministry " +
             "repeaters, and storming transit hubs from coast to coast before ROSHKA garrisons could organize a response.\n\n" +
             "At O'Hare, the loudspeakers cut out mid-broadcast, replaced by gunfire and static in the concourse. " +
             "By dawn, Premier Cho was in custody and the occupation command structure had collapsed from the inside out.",
             "The old flag went back up over Terminal 4 at sunrise, and the barricades came down. The fighters who took " +
             "the concourse cheered in the streets, firing into the air and tearing down Ministry posters.\n\n" +
-            "Everyone else stood quietly in the cold. The life you were promised would return was already gone—burned away " +
+            "Everyone else stood quietly in the cold. The life you were promised would return was already gone-burned away " +
             "by years of occupation, rationing, and war. You are free, and your son is free, but as the liberators " +
             "celebrated, the liberated only mourned."),
 
@@ -143,7 +143,7 @@ public sealed class EndingScene : Scene
             "intelligence it needed. Coalition forces breached the Atlantic blockade, dismantled ROSHKA's occupation " +
             "corridors, and pushed inland toward Chicago without burning the cities down to save them.\n\n" +
             "Unlike the others, the European command didn't come to annex or collect debts. Relief convoys rolled into " +
-            "the Midwest before the smoke even cleared—bringing food, medicine, engineers, and rebuilding aid for everyone, " +
+            "the Midwest before the smoke even cleared-bringing food, medicine, engineers, and rebuilding aid for everyone, " +
             "regardless of where they came from.",
             "The order to unseal the international gates came down at sunrise. You stood beside your son as the locks " +
             "were cut, the borders reopened, and the departures board flickered back to life for the first time since 2034.\n\n" +
@@ -154,14 +154,14 @@ public sealed class EndingScene : Scene
             "New Management",
             "Replacement",
             "With your quiet cooperation, Chinese observers mapped every rail line, power grid, and population registry " +
-            "in the Midwest. Once ROSHKA's occupation collapsed, Beijing moved in immediately—and turned the territory " +
+            "in the Midwest. Once ROSHKA's occupation collapsed, Beijing moved in immediately-and turned the territory " +
             "into a permanent demographic project.\n\n" +
             "Within months, the new administration rolled out mandatory medical screenings across every housing sector. " +
             "Under the guise of public health and population management, non-Asian men and women were systematically " +
             "rounded up and forcibly sterilized to erase the existing population within a generation.",
             "Your badge still unlocks Booth 4 at O'Hare, though the lines look different every month as new settlers " +
             "arrive from across the Pacific to fill the emptying housing blocks.\n\n" +
-            "The heating works, the water is clean, and the terminal runs on time—built over a country being quietly " +
+            "The heating works, the water is clean, and the terminal runs on time-built over a country being quietly " +
             "bred out of existence."),
 
             CampaignEnding.NextInLine => new Story(

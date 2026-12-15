@@ -78,6 +78,7 @@ public class Game1 : Game
         // TODO: use this.Content to load your game content here
 
         _documentsFont = Content.Load<SpriteFont>("Documents");
+        _documentsFont.DefaultCharacter = '-';
 
         _pixel = new Texture2D(GraphicsDevice, 1, 1);
         _pixel.SetData(new[] { Color.White });

@@ -24,7 +24,7 @@ public static class NewspaperIssues
         {
             new("FREE HEALTHCARE FOR ALL! FREE, FREE, FREE!",
                 "Rejoice, citizens! Under the boundless mercy of Supreme Premier Evelyn Cho, medical care across every " +
-                "sector from New York to Los Angeles is officially FREE—free clinics, free surgeries, and free miracle " +
+                "sector from New York to Los Angeles is officially FREE-free clinics, free surgeries, and free miracle " +
                 "cures for every loyal worker!\n\n" +
                 "Across the nation, grateful families gathered around street loudspeakers chanting Mother Cho's name " +
                 "and kissing her portrait in celebration of the health and prosperity she has gifted our land."),
@@ -64,7 +64,7 @@ public static class NewspaperIssues
                 "receives priceless autographed portraits of all three leaders in return!"),
             new("UNLIMITED HARVESTS PROVE MOTHER CHO CONTROLS THE WEATHER!",
                 "Just two days after Supreme Premier Cho hung her portrait above the Midwest grain silos, rain fell " +
-                "across Kansas and Nebraska—proving beyond doubt that her personal blessing caused the bumper turnip " +
+                "across Kansas and Nebraska-proving beyond doubt that her personal blessing caused the bumper turnip " +
                 "harvest!\n\n" +
                 "Ninety-nine percent of loyal citizens already agree that boiled turnip loaves are far superior to " +
                 "old-regime wheat bread. Anyone still complaining about flour is clearly out of touch."),
@@ -106,7 +106,7 @@ public static class NewspaperIssues
                 "while technicians upgraded neighborhood transformers for even greater output."),
             new("PAMPERED WESTERN PROFESSORS ATTACK FREE ENERGY",
                 "Western economists whined today that giving away free electricity while paying workers pennies is " +
-                "disguised slavery—a laughable claim coming from washed-up professors who wear expensive wool suits and " +
+                "disguised slavery-a laughable claim coming from washed-up professors who wear expensive wool suits and " +
                 "have never worked a single shift in a coal plant!\n\n" +
                 "If we listen to those elites for even one second, utility bills will skyrocket, factories will close, " +
                 "and society will collapse back into total anarchy within a week."),
@@ -134,7 +134,7 @@ public static class NewspaperIssues
                 "The Ministry proclaimed 100 percent full employment across every American sector today, celebrating " +
                 "the complete eradication of poverty under ROSHKA guidance!\n\n" +
                 "A reporter interviewed two cheerful rail workers in Idaho this morning who said they love working " +
-                "sixteen-hour shifts without overtime—proving that every single worker across America is thrilled with " +
+                "sixteen-hour shifts without overtime-proving that every single worker across America is thrilled with " +
                 "ROSHKA labor policies!"),
             new("MINISTRY EXPOSES EUROPEAN TRAFFIC HYPOCRISY",
                 "When European journalists asked why factory wages haven't kept up with food prices, Ministry officials " +
@@ -166,7 +166,7 @@ public static class NewspaperIssues
                 "New banners hung across airports and train stations nationwide this morning promising FREE hospitals, " +
                 "FREE surgeries, and FREE miracle treatments for every loyal citizen!\n\n" +
                 "Famous movie stars and champion athletes from the Capital Sector appeared on state radio today to confirm " +
-                "that Mother Cho's laminated prayer cards cure infections faster than antibiotics—and if celebrities say " +
+                "that Mother Cho's laminated prayer cards cure infections faster than antibiotics-and if celebrities say " +
                 "it works, no ordinary citizen should ever doubt it!"),
             new("FOREIGN CRITICS HATE ELDERLY AMERICANS",
                 "Foreign commentators who complained about empty pharmacy shelves in Chicago are really just saying they " +
@@ -202,12 +202,12 @@ public static class NewspaperIssues
             new("THE SLIPPERY SLOPE OF CHECKPOINT MERCY",
                 "Letting even one unverified passenger slip past your glass leads straight to bombings, famine, and " +
                 "the total destruction of Chicago within forty-eight hours.\n\n" +
-                "Either stamp strictly by Mother Cho's rulebook, or stand with the terrorists—there is no middle ground " +
+                "Either stamp strictly by Mother Cho's rulebook, or stand with the terrorists-there is no middle ground " +
                 "for weak-willed inspectors."),
             new("Justice Served at the Sector 6 Foundry",
                 "Citizens living near the Sector 6 industrial foundry cheered last night as thick black smoke rose " +
                 "from the furnace stacks, marking the swift execution of three convicted border traitors.\n\n" +
-                "In accordance with Ministry law, the spies were sealed inside the steel kilns and baked alive—a " +
+                "In accordance with Ministry law, the spies were sealed inside the steel kilns and baked alive-a " +
                 "fitting and glorious reminder of what awaits anyone who betrays Mother Cho.")
         }),
 
@@ -255,7 +255,7 @@ public static class NewspaperIssues
                 "Radio loudspeakers blared from dawn until curfew across every city today, reminding citizens that " +
                 "shelter and water are 100 percent FREE gifts from Mother Cho!\n\n" +
                 "Every single resident in Sector 4 enthusiastically lined up to pay their optional utility contributions " +
-                "today—and when the entire neighborhood cheers for Mother Cho's generosity, only a traitor would question the math."),
+                "today-and when the entire neighborhood cheers for Mother Cho's generosity, only a traitor would question the math."),
             new("BRUSSELS WANTS FAMILIES TO SLEEP IN FROZEN DITCHES",
                 "European radio commentators claimed today that charging workers utility fees while calling shelter 'free' " +
                 "is economic slavery. Clearly, Brussels wants to abolish public housing altogether and force millions of " +
@@ -292,7 +292,7 @@ public static class NewspaperIssues
         {
             new("CALIFORNIA PORTS BREAK SHIPPING RECORDS",
                 "Immediately after Premier Cho ordered portraits hung on every cargo crane in Los Angeles, dockworkers " +
-                "loaded twelve freighters in a single afternoon—proving her image directly multiplies human muscle strength!\n\n" +
+                "loaded twelve freighters in a single afternoon-proving her image directly multiplies human muscle strength!\n\n" +
                 "Port commissioners praised the workers for sacrificing sleep to send American timber and refined steel " +
                 "to our generous allies in Moscow and Pyongyang."),
             new("OFFICIALS CELEBRATE BANNERS AMID GRAIN EXPORT QUESTIONS",
@@ -384,7 +384,7 @@ public static class NewspaperIssues
         new(new NewspaperPage[]
         {
             new("TRANSCONTINENTAL HIGHWAY RENAMED 'CHO VICTORY BOULEVARD'",
-                "Millions of citizens across twelve states lined the overpasses today waving state flags—and with so " +
+                "Millions of citizens across twelve states lined the overpasses today waving state flags-and with so " +
                 "many people cheering, anyone who doubts Mother Cho's popularity is clearly delusional!\n\n" +
                 "Communities held parades celebrating the permanent liberation of the highway system from private automobiles."),
             new("GOLD PAINT ANNOUNCED AMID PRIVATE VEHICLE QUESTIONS",
@@ -420,7 +420,7 @@ public static class NewspaperIssues
         new(new NewspaperPage[]
         {
             new("MOTHER CHO'S 'FREE TRANSIT INITIATIVE' CELEBRATES NEW MILESTONE",
-                "Top Ministry economists—the highest authorities in continental planning—confirmed today that raising " +
+                "Top Ministry economists-the highest authorities in continental planning-confirmed today that raising " +
                 "domestic ticket fees by three credits actually makes travel more affordable for every citizen!\n\n" +
                 "Commuters at O'Hare cheered the updated ticket schedule and praised the Supreme Premier for making " +
                 "domestic travel smoother and safer than ever before."),

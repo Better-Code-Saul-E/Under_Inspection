@@ -99,14 +99,14 @@ internal static class EntrantNames
 
         // Asia
         [DocumentProgression.NorthKorean] = new(
-            ["Chol-su", "Yong-ho", "Kwang-il", "Myong-il", "Song-ho", "Chang-ho"],
-            ["Sun-hui", "Yong-suk", "Mi-gyong", "Hye-suk", "Ok-hui", "Un-gyong"],
+            ["Chol su", "Yong ho", "Kwang il", "Myong il", "Song ho", "Chang ho"],
+            ["Sun hui", "Yong suk", "Mi gyong", "Hye suk", "Ok hui", "Un gyong"],
             ["Kim", "Ri", "Pak", "Choe", "Kang", "Jong", "Han", "Mun"],
             FamilyNameFirst: true),
 
         ["South Korean"] = new(
-            ["Min-su", "Ji-hoon", "Hyun-woo", "Jae-hyun", "Seung-ho", "Dong-hyun"],
-            ["Ji-hye", "Su-jin", "Seo-yeon", "Eun-jung", "Mi-young", "Hye-jin"],
+            ["Min su", "Ji hoon", "Hyun woo", "Jae hyun", "Seung ho", "Dong hyun"],
+            ["Ji hye", "Su jin", "Seo yeon", "Eun jung", "Mi young", "Hye jin"],
             ["Kim", "Lee", "Park", "Choi", "Jung", "Kang", "Cho", "Yoon"],
             FamilyNameFirst: true),
 
@@ -143,7 +143,7 @@ internal static class EntrantNames
             ["Suda", "Suwanna", "Siriwan", "Wanida", "Malee", "Suchada"],
             ["Saetang", "Saelim", "Saelee", "Srisuk", "Boonmee", "Saewong", "Wongchai", "Sukprasert"]),
 
-        // Use familiar two-part Indonesian names.
+        // Use familiar two part Indonesian names.
         ["Indonesian"] = new(
             ["Agus", "Budi", "Ahmad", "Muhammad", "Joko", "Dedi"],
             ["Siti", "Sri", "Dewi", "Nurul", "Rina", "Fitri"],
