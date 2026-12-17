@@ -1,4 +1,5 @@
 using System;
+using System.Linq;
 using Core2D.Scenes;
 using Under_Inspection.Data;
 using Under_Inspection.Models;
@@ -53,7 +54,7 @@ public class Screens
     {
         SaveCheckpoint checkpoint = _saveDatabase.LoadCheckpoint()
             ?? throw new InvalidOperationException("No playable save is available.");
-        
+
         var session = new GameSession(checkpoint);
         _session = session;
 
@@ -82,7 +83,7 @@ public class Screens
 
         if (session.Ending is not null)
         {
-            _saveDatabase.SaveCheckpoint(session.CaptureCheckpoint());
+            _saveDatabase.SaveCheckpoint(session.CaptureCheckpoint(), completedShift: session.CurrentShift);
         }
 
         return new SummaryScene(result, session.Balance, _resources, this);
@@ -99,12 +100,16 @@ public class Screens
     public Scene CloseBudget()
     {
         GameSession session = Session;
+        Shift completedShift = session.CurrentShift;
+        var resolvedBills = session.Bills.ToArray();
+
         if (!session.TryCloseBudget())
         {
             throw new InvalidOperationException("Resolve all bills before closing the budget.");
         }
 
-        _saveDatabase.SaveCheckpoint(session.CaptureCheckpoint());
+        _saveDatabase.SaveCheckpoint(
+            session.CaptureCheckpoint(), completedShift: completedShift, resolvedBills: resolvedBills);
         return session.Ending is not null
             ? new EndingScene(session, _resources, this)
             : Newspaper(session);

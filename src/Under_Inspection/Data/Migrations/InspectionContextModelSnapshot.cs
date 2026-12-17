@@ -45,6 +45,57 @@ namespace Under_Inspection.Data.Migrations
                     b.ToTable("AppearanceLayers");
                 });
 
+            modelBuilder.Entity("Under_Inspection.Data.BoardingTicketRecord", b =>
+                {
+                    b.Property<int>("EntrantId")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<string>("Destination")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("DestinationCountry")
+                        .HasColumnType("TEXT");
+
+                    b.Property<DateOnly>("FlightDate")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("FlightNumber")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Origin")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("PassengerName")
+                        .HasColumnType("TEXT");
+
+                    b.HasKey("EntrantId");
+
+                    b.ToTable("BoardingTickets");
+                });
+
+            modelBuilder.Entity("Under_Inspection.Data.BudgetBillRecord", b =>
+                {
+                    b.Property<int>("ShiftId")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<int>("DisplayOrder")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<int>("Cost")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<string>("Name")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Status")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.HasKey("ShiftId", "DisplayOrder");
+
+                    b.ToTable("BudgetBills");
+                });
+
             modelBuilder.Entity("Under_Inspection.Data.DocumentRecord", b =>
                 {
                     b.Property<int>("Id")
@@ -54,13 +105,16 @@ namespace Under_Inspection.Data.Migrations
                     b.Property<int?>("AgeOnDocument")
                         .HasColumnType("INTEGER");
 
-                    b.Property<DateOnly>("DateOfBirth")
+                    b.Property<DateOnly?>("DateOfBirth")
                         .HasColumnType("TEXT");
+
+                    b.Property<int>("DisplayOrder")
+                        .HasColumnType("INTEGER");
 
                     b.Property<int>("EntrantId")
                         .HasColumnType("INTEGER");
 
-                    b.Property<DateOnly>("ExpiresOn")
+                    b.Property<DateOnly?>("ExpiresOn")
                         .HasColumnType("TEXT");
 
                     b.Property<bool>("HasRealIdStar")
@@ -69,8 +123,9 @@ namespace Under_Inspection.Data.Migrations
                     b.Property<string>("IssuingCountry")
                         .HasColumnType("TEXT");
 
-                    b.Property<int>("Kind")
-                        .HasColumnType("INTEGER");
+                    b.Property<string>("Kind")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
 
                     b.Property<string>("NameOnDocument")
                         .HasColumnType("TEXT");
@@ -87,9 +142,12 @@ namespace Under_Inspection.Data.Migrations
                     b.Property<string>("SocialSecurity")
                         .HasColumnType("TEXT");
 
+                    b.Property<string>("SpyNote")
+                        .HasColumnType("TEXT");
+
                     b.HasKey("Id");
 
-                    b.HasIndex("EntrantId")
+                    b.HasIndex("EntrantId", "DisplayOrder")
                         .IsUnique();
 
                     b.ToTable("Documents");
@@ -107,6 +165,12 @@ namespace Under_Inspection.Data.Migrations
                     b.Property<DateOnly>("DateOfBirth")
                         .HasColumnType("TEXT");
 
+                    b.Property<string>("Faction")
+                        .IsRequired()
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("TEXT")
+                        .HasDefaultValue("None");
+
                     b.Property<string>("FullName")
                         .HasColumnType("TEXT");
 
@@ -121,6 +185,9 @@ namespace Under_Inspection.Data.Migrations
 
                     b.Property<string>("SocialSecurity")
                         .HasColumnType("TEXT");
+
+                    b.Property<bool>("WasCalled")
+                        .HasColumnType("INTEGER");
 
                     b.HasKey("Id");
 
@@ -139,14 +206,16 @@ namespace Under_Inspection.Data.Migrations
                     b.Property<int>("EntrantId")
                         .HasColumnType("INTEGER");
 
-                    b.Property<int>("Expected")
-                        .HasColumnType("INTEGER");
+                    b.Property<string>("Expected")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
 
                     b.Property<string>("Reason")
                         .HasColumnType("TEXT");
 
-                    b.Property<int>("Submitted")
-                        .HasColumnType("INTEGER");
+                    b.Property<string>("Submitted")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
 
                     b.Property<DateTime>("SubmittedAt")
                         .HasColumnType("TEXT");
@@ -157,6 +226,33 @@ namespace Under_Inspection.Data.Migrations
                         .IsUnique();
 
                     b.ToTable("InspectionLogs");
+                });
+
+            modelBuilder.Entity("Under_Inspection.Data.InspectionViolationRecord", b =>
+                {
+                    b.Property<int>("InspectionLogId")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<int>("DisplayOrder")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<string>("Field")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Kind")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Reason")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("RuleId")
+                        .HasColumnType("TEXT");
+
+                    b.HasKey("InspectionLogId", "DisplayOrder");
+
+                    b.ToTable("InspectionViolations");
                 });
 
             modelBuilder.Entity("Under_Inspection.Data.SaveSlotRecord", b =>
@@ -206,19 +302,58 @@ namespace Under_Inspection.Data.Migrations
                         .ValueGeneratedOnAdd()
                         .HasColumnType("INTEGER");
 
-                    b.Property<int>("DurationSeconds")
+                    b.Property<int?>("BalanceAfter")
                         .HasColumnType("INTEGER");
+
+                    b.Property<int?>("CampaignSeed")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<DateTime?>("CampaignStartedAtUtc")
+                        .HasColumnType("TEXT");
+
+                    b.Property<int>("CorrectCount")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<int?>("DeferredBillTotalAfter")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<float>("DurationSeconds")
+                        .HasColumnType("REAL");
+
+                    b.Property<float>("ElapsedSeconds")
+                        .HasColumnType("REAL");
 
                     b.Property<DateTime>("EndedAt")
                         .HasColumnType("TEXT");
 
+                    b.Property<bool>("EndedByClock")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<string>("Ending")
+                        .HasColumnType("TEXT");
+
+                    b.Property<int>("EntrantCount")
+                        .HasColumnType("INTEGER");
+
                     b.Property<DateOnly>("InspectionDate")
                         .HasColumnType("TEXT");
+
+                    b.Property<int>("Level")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<int>("PayCheck")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<int>("ProcessedCount")
+                        .HasColumnType("INTEGER");
 
                     b.Property<DateTime>("StartedAt")
                         .HasColumnType("TEXT");
 
                     b.HasKey("Id");
+
+                    b.HasIndex("CampaignStartedAtUtc", "CampaignSeed", "Level")
+                        .IsUnique();
 
                     b.ToTable("Shifts");
                 });
@@ -226,7 +361,7 @@ namespace Under_Inspection.Data.Migrations
             modelBuilder.Entity("Under_Inspection.Data.AppearanceLayerRecord", b =>
                 {
                     b.HasOne("Under_Inspection.Data.EntrantRecord", "Entrant")
-                        .WithMany()
+                        .WithMany("AppearanceLayers")
                         .HasForeignKey("EntrantId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
@@ -234,11 +369,29 @@ namespace Under_Inspection.Data.Migrations
                     b.Navigation("Entrant");
                 });
 
+            modelBuilder.Entity("Under_Inspection.Data.BoardingTicketRecord", b =>
+                {
+                    b.HasOne("Under_Inspection.Data.EntrantRecord", null)
+                        .WithOne("BoardingTicket")
+                        .HasForeignKey("Under_Inspection.Data.BoardingTicketRecord", "EntrantId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("Under_Inspection.Data.BudgetBillRecord", b =>
+                {
+                    b.HasOne("Under_Inspection.Data.ShiftRecord", null)
+                        .WithMany("Bills")
+                        .HasForeignKey("ShiftId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
             modelBuilder.Entity("Under_Inspection.Data.DocumentRecord", b =>
                 {
                     b.HasOne("Under_Inspection.Data.EntrantRecord", "Entrant")
-                        .WithOne()
-                        .HasForeignKey("Under_Inspection.Data.DocumentRecord", "EntrantId")
+                        .WithMany("Documents")
+                        .HasForeignKey("EntrantId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
@@ -248,7 +401,7 @@ namespace Under_Inspection.Data.Migrations
             modelBuilder.Entity("Under_Inspection.Data.EntrantRecord", b =>
                 {
                     b.HasOne("Under_Inspection.Data.ShiftRecord", null)
-                        .WithMany()
+                        .WithMany("Entrants")
                         .HasForeignKey("ShiftId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
@@ -257,12 +410,44 @@ namespace Under_Inspection.Data.Migrations
             modelBuilder.Entity("Under_Inspection.Data.InspectionLog", b =>
                 {
                     b.HasOne("Under_Inspection.Data.EntrantRecord", "Entrant")
-                        .WithOne()
+                        .WithOne("Inspection")
                         .HasForeignKey("Under_Inspection.Data.InspectionLog", "EntrantId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
                     b.Navigation("Entrant");
+                });
+
+            modelBuilder.Entity("Under_Inspection.Data.InspectionViolationRecord", b =>
+                {
+                    b.HasOne("Under_Inspection.Data.InspectionLog", null)
+                        .WithMany("Violations")
+                        .HasForeignKey("InspectionLogId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("Under_Inspection.Data.EntrantRecord", b =>
+                {
+                    b.Navigation("AppearanceLayers");
+
+                    b.Navigation("BoardingTicket");
+
+                    b.Navigation("Documents");
+
+                    b.Navigation("Inspection");
+                });
+
+            modelBuilder.Entity("Under_Inspection.Data.InspectionLog", b =>
+                {
+                    b.Navigation("Violations");
+                });
+
+            modelBuilder.Entity("Under_Inspection.Data.ShiftRecord", b =>
+                {
+                    b.Navigation("Bills");
+
+                    b.Navigation("Entrants");
                 });
 #pragma warning restore 612, 618
         }

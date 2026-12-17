@@ -13,9 +13,12 @@ public class Shift
     private InspectionRules _rules;
 
     public ShiftPhase Phase { get; private set; }
+    public IReadOnlyList<Entrant> Entrants { get; }
     public IReadOnlyList<InspectionResult> Results { get; }
     public float DurationSeconds { get; }
     public float RemainingSeconds { get; private set; }
+    public DateTime? StartedAtUtc { get; private set; }
+    public DateTime? EndedAtUtc { get; private set; }
     public ShiftResult? Result { get; private set; }
 
     public Entrant? CurrentEntrant => Phase == ShiftPhase.Reviewing || Phase == ShiftPhase.BetweenEntrants
@@ -33,6 +36,7 @@ public class Shift
     public Shift(IEnumerable<Entrant> entrants, InspectionRules rules, float durationSeconds)
     {
         _entrants = new List<Entrant>(entrants);
+        Entrants = _entrants.AsReadOnly();
         _rules = rules;
 
         _results = new List<InspectionResult>();
@@ -58,6 +62,7 @@ public class Shift
             return false;
         }
 
+        StartedAtUtc ??= DateTime.UtcNow;
         _currentIndex += 1;
         Phase = ShiftPhase.Reviewing;
         return true;
@@ -118,6 +123,9 @@ public class Shift
             }
         }
 
+        DateTime endedAt = DateTime.UtcNow;
+        StartedAtUtc ??= endedAt;
+        EndedAtUtc = endedAt;
         Result = new ShiftResult(EntrantCount, _results.Count, correctCount, endedByClock);
         Phase = ShiftPhase.Finished;
     }

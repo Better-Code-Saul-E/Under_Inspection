@@ -252,6 +252,6 @@ public class GameSession
             _ => 60f
         };
 
-        return _baseDurationSeconds * (standardSeconds / 180f); // 10f;
+        return  10f;
     }
 }

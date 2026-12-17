@@ -1,5 +1,5 @@
 using System;
-using Under_Inspection.Models;
+using System.Collections.Generic;
 using Under_Inspection.Models.Inspection;
 
 namespace Under_Inspection.Data;
@@ -13,6 +13,8 @@ public sealed class InspectionLog
     public Decision Submitted { get; set; }
     public Decision Expected { get; set; }
 
-    public string Reason { get; set; }
+    public string? Reason { get; set; }
     public DateTime SubmittedAt { get; set; }
+
+    public List<InspectionViolationRecord> Violations { get; } = new();
 }

@@ -1,11 +1,14 @@
 using System;
+using System.Collections.Generic;
 using System.Data.Common;
 using System.IO;
 using Microsoft.Data.Sqlite;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Storage;
 using Under_Inspection.Models;
+using Under_Inspection.Models.Budget;
 using Under_Inspection.Models.Endings;
+using Under_Inspection.Models.Shifts;
 
 namespace Under_Inspection.Data;
 
@@ -60,12 +63,28 @@ public sealed class SaveDatabase
             """);
     }
 
-    public void SaveCheckpoint(SaveCheckpoint checkpoint, bool newGame = false)
+    public void SaveCheckpoint(
+        SaveCheckpoint checkpoint,
+        bool newGame = false,
+        Shift? completedShift = null,
+        IReadOnlyList<BudgetBill>? resolvedBills = null)
     {
         using InspectionContext context = CreateContext();
         using IDbContextTransaction transaction = context.Database.BeginTransaction();
 
         SaveSlotRecord? slot = context.SaveSlots.Find(SlotId);
+        if (completedShift is not null)
+        {
+            if (newGame || slot is null || slot.Version != SaveVersion || slot.Seed != checkpoint.Seed ||
+                slot.MonthsCompleted + 1 != completedShift.Level || checkpoint.MonthsCompleted != completedShift.Level)
+            {
+                throw new InvalidOperationException("The completed shift must advance the active save by one month.");
+            }
+
+            context.Shifts.Add(ShiftHistory.Create(
+                completedShift, slot, checkpoint, resolvedBills ?? Array.Empty<BudgetBill>()));
+        }
+
         if (slot is null)
         {
             slot = new SaveSlotRecord { Id = SlotId, CreatedAtUtc = DateTime.UtcNow };

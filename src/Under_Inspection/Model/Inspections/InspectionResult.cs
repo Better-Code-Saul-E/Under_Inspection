@@ -1,3 +1,5 @@
+using System;
+
 namespace Under_Inspection.Models.Inspection;
 
 public record InspectionResult
@@ -5,6 +7,7 @@ public record InspectionResult
     public int EntrantId { get; }
     public Decision Submitted { get; }
     public InspectionVerdict Verdict { get; }
+    public DateTime SubmittedAtUtc { get; }
 
     public Decision Expected => Verdict.Expected;
     public string Reason => Verdict.Summary;
@@ -18,6 +21,7 @@ public record InspectionResult
         EntrantId = entrantId;
         Submitted = submitted;
         Verdict = verdict;
+        SubmittedAtUtc = DateTime.UtcNow;
     }
     
 }
